@@ -549,7 +549,8 @@ static cell_t CS_SetTeamScore(IPluginContext *pContext, const cell_t *params)
 			return pContext->ThrowNativeError("Unable to find CTTeamOffset gamedata");
 		}
 
-		ctTeamOffset = *(int *)((intptr_t)addr + ctTeamOffsetOffset);
+		// ctTeamOffset = *(int *)((intptr_t)addr + ctTeamOffsetOffset);
+		ctTeamOffset = ctTeamOffsetOffset;
 	}
 
 	if (tTeamOffsetOffset == -1)
@@ -560,7 +561,8 @@ static cell_t CS_SetTeamScore(IPluginContext *pContext, const cell_t *params)
 			return pContext->ThrowNativeError("Unable to find CTTeamOffset gamedata");
 		}
 
-		tTeamOffset = *(int *)((intptr_t)addr + tTeamOffsetOffset);
+		// tTeamOffset = *(int *)((intptr_t)addr + tTeamOffsetOffset);
+		tTeamOffset = tTeamOffsetOffset;
 	}
 
 	void *gamerules = g_pSDKTools->GetGameRules();
@@ -617,7 +619,8 @@ static cell_t CS_GetTeamScore(IPluginContext *pContext, const cell_t *params)
 			return pContext->ThrowNativeError("Unable to find CTTeamOffset gamedata");
 		}
 
-		ctTeamOffset = *(int *)((intptr_t)addr + ctTeamOffsetOffset);
+		// ctTeamOffset = *(int *)((intptr_t)addr + ctTeamOffsetOffset);
+		ctTeamOffset = ctTeamOffsetOffset;
 	}
 
 	if (tTeamOffsetOffset == -1)
@@ -628,7 +631,8 @@ static cell_t CS_GetTeamScore(IPluginContext *pContext, const cell_t *params)
 			return pContext->ThrowNativeError("Unable to find CTTeamOffset gamedata");
 		}
 
-		tTeamOffset = *(int *)((intptr_t)addr + tTeamOffsetOffset);
+		// tTeamOffset = *(int *)((intptr_t)addr + tTeamOffsetOffset);
+		tTeamOffset = tTeamOffsetOffset;
 	}
 
 	void *gamerules = g_pSDKTools->GetGameRules();
@@ -818,12 +822,12 @@ static cell_t CS_GetClientClanTag(IPluginContext *pContext, const cell_t *params
 			return pContext->ThrowNativeError("Unable to find ClanTagOffset gamedata");
 		}
 
-		tagOffset = *(int *)((intptr_t)addr + tagOffsetOffset);
+		// tagOffset = *(int *)((intptr_t)addr + tagOffsetOffset);
 	}
 
 	size_t len;
 
-	const char *src = (char *)((intptr_t)pEntity + tagOffset);
+	const char *src = (char *)((intptr_t)pEntity + tagOffsetOffset);
 	pContext->StringToLocalUTF8(params[2], params[3], src, &len);
 
 	return len;
